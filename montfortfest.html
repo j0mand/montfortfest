@@ -28,8 +28,6 @@ html, body {
 }
 .hbtn:active { background: #586271; }
 #btnNeu  { width: 90px; padding: 0; }
-#btnBons { background: #2f8f2f; }
-#btnBons:active { background: #246e24; }
 #btnChange { background: #b8860b; }
 #btnChange:active { background: #946d09; }
 
@@ -55,7 +53,9 @@ html, body {
   letter-spacing: 1px; padding: 2px 6px 7px 6px;
 }
 
-/* ---- Zeile ---- */
+/* ---- Zeile ----
+   Ohne Bon-Spalte: der Titel nimmt den Restplatz (moeglichst 1 Zeile),
+   Preis + Mengenauswahl ruecken nach rechts, "+" sitzt am rechten Rand. */
 .row {
   display: table; width: 100%; table-layout: fixed;
   background: #fbfbfb; border: 1px solid #e0e0e0; border-radius: 6px;
@@ -63,14 +63,13 @@ html, body {
 }
 .cell { display: table-cell; vertical-align: middle; }
 
-.c-title { width: 150px; font-size: 16px; line-height: 1.15;
-  word-wrap: break-word; overflow-wrap: break-word; padding-left: 4px; }
-.c-price { width: 44px; font-size: 14px; color: #888; text-align: right; padding-right: 6px; }
+.c-title { width: auto; font-size: 16px; line-height: 1.15;
+  word-wrap: break-word; overflow-wrap: break-word; padding-left: 6px; }
+.c-price { width: 46px; font-size: 14px; color: #888; text-align: right; padding-right: 10px; }
 .c-btn   { width: 56px; text-align: center; }
 .c-btn.right { text-align: right; }
 .c-btn.left  { text-align: left; }
-.c-qty   { width: 33px; text-align: center; font-size: 16px; font-weight: bold; }
-.c-coupon { width: 130px; text-align: center; padding-left: 8px; }
+.c-qty   { width: 34px; text-align: center; font-size: 16px; font-weight: bold; }
 
 .btn-pm {
   background: #6b7785; color: #ffffff; border: none;
@@ -79,18 +78,6 @@ html, body {
 }
 .btn-pm:active { background: #586271; }
 .btn-hidden { visibility: hidden; }
-
-.coupon {
-  display: table-cell; width: 122px; height: 52px;
-  border: 1px dashed #cccccc; border-radius: 6px;
-  text-align: center; vertical-align: middle;
-  font-size: 14px; color: #555; padding: 4px;
-  word-wrap: break-word; overflow-wrap: break-word;
-}
-.placeholder-circle {
-  display: inline-block; width: 44px; height: 44px; border-radius: 50%;
-  background: #2f8f2f; vertical-align: middle;
-}
 
 .btn-override {
   display: block; width: 100%;
@@ -113,13 +100,7 @@ html, body {
 }
 #footerLabel { width: 35%; }
 
-/* ---- Schmale Screens: Bon-Spalte ausblenden ---- */
-@media screen and (max-width: 640px) {
-  .c-coupon { display: none; }
-  .c-title  { width: auto; }
-}
-
-/* ---- Overlay (gemeinsam fuer Bons + Wechselgeld) ---- */
+/* ---- Wechselgeld-Overlay ---- */
 .overlay {
   display: none;
   position: fixed; top: 0; left: 0; right: 0; bottom: 0;
@@ -134,7 +115,6 @@ html, body {
 .overlay-header {
   color: #ffffff; padding: 14px 16px; font-size: 18px; font-weight: bold;
 }
-.overlay-header.bons   { background: #2f8f2f; }
 .overlay-header.change { background: #b8860b; }
 .overlay-close {
   float: right; background: #ffffff; color: #444; border: none;
@@ -143,28 +123,6 @@ html, body {
 }
 .overlay-body { padding: 12px 14px; overflow-y: auto; max-height: 64vh; -webkit-overflow-scrolling: touch; }
 
-.bon-line { display: table; width: 100%; margin-bottom: 8px; }
-.bon-chip-cell { display: table-cell; vertical-align: middle; width: 130px; text-align: center; }
-.bon-chip {
-  display: table-cell; width: 130px; height: 56px;
-  border: 1px dashed #cccccc; border-radius: 6px;
-  text-align: center; vertical-align: middle;
-  font-size: 14px; color: #555; padding: 4px;
-  word-wrap: break-word; overflow-wrap: break-word;
-}
-/* Pfand-Kreis im Overlay: mit gut lesbarer Beschriftung */
-.pfand-circle {
-  display: inline-block; width: 56px; height: 56px; border-radius: 50%;
-  background: #2f8f2f; color: #ffffff;
-  font-size: 13px; font-weight: bold; line-height: 56px; text-align: center;
-}
-.bon-count {
-  display: table-cell; vertical-align: middle;
-  text-align: center; font-size: 26px; font-weight: bold; padding-left: 12px;
-}
-.bon-empty { color: #888; font-size: 15px; text-align: center; padding: 20px 0; }
-
-/* Wechselgeld-Overlay */
 .chg-row { margin-bottom: 14px; }
 .chg-label { font-size: 15px; color: #666; margin-bottom: 4px; }
 .chg-pay { font-size: 24px; font-weight: bold; }
@@ -197,7 +155,6 @@ html, body {
 <div id="header">
   <button id="btnNeu"    class="hbtn" type="button">&#8634; NEU</button>
   <button id="btnChange" class="hbtn" type="button">WECHSELGELD</button>
-  <button id="btnBons"   class="hbtn" type="button">BONS</button>
 </div>
 
 <div id="main">
@@ -209,17 +166,6 @@ html, body {
   <div class="inner">
     <span id="footerLabel">TOTAL</span>
     <span id="footerTotal">0&euro; (inkl. 0&euro; Pfand)</span>
-  </div>
-</div>
-
-<!-- Bon-Ausgabe Overlay -->
-<div id="overlayBons" class="overlay">
-  <div id="panelBons" class="overlay-panel">
-    <div class="overlay-header bons">
-      <button class="overlay-close" type="button" onclick="closeOverlay('overlayBons')">&times;</button>
-      Bon-Ausgabe
-    </div>
-    <div id="bonsBody" class="overlay-body"></div>
   </div>
 </div>
 
@@ -258,62 +204,41 @@ html, body {
 <script type="text/javascript">
 /* =====================================================================
    DATENMODELL  –  Montfortfest
-   Preise, Farben, Texte und Pfand-Zuordnung hier anpassen.
+   Preise, Texte und Pfand-Zuordnung hier anpassen.
    ===================================================================== */
 
 /* Zwei Pfandprodukte (Kategorie "PFAND"):
-   99 = Glaspfand  (4 €) – bei Wein im Glas und zusaetzlichen Glaesern
-   98 = Wasserpfand (1 €) – bei PET-Mineralwasserflaschen             */
-var GLASPFAND_ID  = 99;
+   99 = Glaspfand   (4 €) – bei Wein im Glas und zusaetzlichen Glaesern
+   98 = Wasserpfand (1 €) – bei PET-Mineralwasserflaschen               */
+var GLASPFAND_ID   = 99;
 var WASSERPFAND_ID = 98;
-
-/* Coupons (Papier-Bons).
-   Fuer die beiden Pfand-Bons: Color = Kreisfarbe, Label = Text im Kreis. */
-var COUPONS = [
-  { CouponID: 1,  Title: "RIESLING 0,2",  Color: "#fbfbe0" },
-  { CouponID: 2,  Title: "RIESLING FL.",  Color: "#acd4ee" },
-  { CouponID: 3,  Title: "GRAUB. 0,2",    Color: "#fbfbe0" },
-  { CouponID: 4,  Title: "GRAUB. FL.",    Color: "#acd4ee" },
-  { CouponID: 5,  Title: "CUVÉE 0,2",     Color: "#fbfbe0" },
-  { CouponID: 6,  Title: "CUVÉE FL.",     Color: "#acd4ee" },
-  { CouponID: 7,  Title: "SPÄTB. 0,2",    Color: "#f2c4b8" },
-  { CouponID: 8,  Title: "SPÄTB. FL.",    Color: "#e19a86" },
-  { CouponID: 9,  Title: "ROSÉ 0,2",      Color: "#f7d0de" },
-  { CouponID: 10, Title: "ROSÉ FL.",      Color: "#f0aecb" },
-  { CouponID: 11, Title: "SEKT",          Color: "#e2dcf0" },
-  { CouponID: 12, Title: "WASSER 0,5",    Color: "#ffffff" },
-  { CouponID: 13, Title: "WASSER 0,75",   Color: "#ffffff" },
-  { CouponID: 14, Title: "GLAS",          Color: "#ffffff" },
-  { CouponID: 98, Title: "WASSERPFAND",   Color: "#2f6f9f", Label: "Wasser" },  /* Kreis */
-  { CouponID: 99, Title: "GLASPFAND",     Color: "#2f8f2f", Label: "Glas" }     /* Kreis */
-];
 
 /* Produkte.
    DepositID = ProductID des zugehoerigen Pfandprodukts (0 = kein Pfand). */
 var PRODUCTS = [
-  /* Weißwein */
-  { ProductID: 1,  Title: "2021 Riesling – Glas 0,2 l",        Price: 6,   CouponID: 1,  DepositID: GLASPFAND_ID, Category: "WEISSWEIN", Quantity: 0 },
-  { ProductID: 2,  Title: "2021 Riesling – Flasche",          Price: 18,  CouponID: 2,  DepositID: 0,            Category: "WEISSWEIN", Quantity: 0 },
-  { ProductID: 3,  Title: "2023 Grauburgunder – Glas 0,2 l",  Price: 7,   CouponID: 3,  DepositID: GLASPFAND_ID, Category: "WEISSWEIN", Quantity: 0 },
-  { ProductID: 4,  Title: "2023 Grauburgunder – Flasche",     Price: 21,  CouponID: 4,  DepositID: 0,            Category: "WEISSWEIN", Quantity: 0 },
-  { ProductID: 5,  Title: "2023 Kleiner Bär Cuvée – Glas 0,2 l", Price: 5, CouponID: 5, DepositID: GLASPFAND_ID, Category: "WEISSWEIN", Quantity: 0 },
-  { ProductID: 6,  Title: "2023 Kleiner Bär Cuvée – Flasche", Price: 15,  CouponID: 6,  DepositID: 0,            Category: "WEISSWEIN", Quantity: 0 },
+  /* Weißwein: Reihenfolge Cuvée, Riesling, Grauburgunder */
+  { ProductID: 5,  Title: "2023 Kleiner Bär Cuvée – Glas 0,2 l", Price: 5, DepositID: GLASPFAND_ID, Category: "WEISSWEIN", Quantity: 0 },
+  { ProductID: 6,  Title: "2023 Kleiner Bär Cuvée – Flasche", Price: 15,  DepositID: 0,            Category: "WEISSWEIN", Quantity: 0 },
+  { ProductID: 1,  Title: "2021 Riesling – Glas 0,2 l",       Price: 6,   DepositID: GLASPFAND_ID, Category: "WEISSWEIN", Quantity: 0 },
+  { ProductID: 2,  Title: "2021 Riesling – Flasche",          Price: 18,  DepositID: 0,            Category: "WEISSWEIN", Quantity: 0 },
+  { ProductID: 3,  Title: "2023 Grauburgunder – Glas 0,2 l",  Price: 7,   DepositID: GLASPFAND_ID, Category: "WEISSWEIN", Quantity: 0 },
+  { ProductID: 4,  Title: "2023 Grauburgunder – Flasche",     Price: 21,  DepositID: 0,            Category: "WEISSWEIN", Quantity: 0 },
   /* Rotwein */
-  { ProductID: 7,  Title: "2023 Spätburgunder – Glas 0,2 l",  Price: 9,   CouponID: 7,  DepositID: GLASPFAND_ID, Category: "ROTWEIN", Quantity: 0 },
-  { ProductID: 8,  Title: "2023 Spätburgunder – Flasche",     Price: 27,  CouponID: 8,  DepositID: 0,            Category: "ROTWEIN", Quantity: 0 },
+  { ProductID: 7,  Title: "2023 Spätburgunder – Glas 0,2 l",  Price: 9,   DepositID: GLASPFAND_ID, Category: "ROTWEIN", Quantity: 0 },
+  { ProductID: 8,  Title: "2023 Spätburgunder – Flasche",     Price: 27,  DepositID: 0,            Category: "ROTWEIN", Quantity: 0 },
   /* Rosé */
-  { ProductID: 9,  Title: "2023 Spätburgunder Rosé – Glas 0,2 l", Price: 7, CouponID: 9, DepositID: GLASPFAND_ID, Category: "ROSÉ", Quantity: 0 },
-  { ProductID: 10, Title: "2023 Spätburgunder Rosé – Flasche", Price: 21, CouponID: 10, DepositID: 0,            Category: "ROSÉ", Quantity: 0 },
+  { ProductID: 9,  Title: "2023 Spätburgunder Rosé – Glas 0,2 l", Price: 7, DepositID: GLASPFAND_ID, Category: "ROSÉ", Quantity: 0 },
+  { ProductID: 10, Title: "2023 Spätburgunder Rosé – Flasche", Price: 21, DepositID: 0,            Category: "ROSÉ", Quantity: 0 },
   /* Sekt */
-  { ProductID: 11, Title: "2022 Rosé Sekt extra brut – Flasche", Price: 35, CouponID: 11, DepositID: 0,         Category: "SEKT", Quantity: 0 },
+  { ProductID: 11, Title: "2022 Rosé Sekt extra brut – Flasche", Price: 35, DepositID: 0,         Category: "SEKT", Quantity: 0 },
   /* Wasser (PET → Wasserpfand) */
-  { ProductID: 12, Title: "Mineralwasser 0,5 l",  Price: 3,   CouponID: 12, DepositID: WASSERPFAND_ID, Category: "WASSER", Quantity: 0 },
-  { ProductID: 13, Title: "Mineralwasser 0,75 l", Price: 4.5, CouponID: 13, DepositID: WASSERPFAND_ID, Category: "WASSER", Quantity: 0 },
+  { ProductID: 12, Title: "Mineralwasser 0,5 l",  Price: 3,   DepositID: WASSERPFAND_ID, Category: "WASSER", Quantity: 0 },
+  { ProductID: 13, Title: "Mineralwasser 0,75 l", Price: 4.5, DepositID: WASSERPFAND_ID, Category: "WASSER", Quantity: 0 },
   /* Zusätzliche Gläser (nur Glaspfand, kein Getränkepreis) */
-  { ProductID: 14, Title: "Zusätzliches Glas",    Price: 0,   CouponID: 14, DepositID: GLASPFAND_ID, Category: "GLÄSER", Quantity: 0 },
+  { ProductID: 14, Title: "Zusätzliches Glas",    Price: 0,   DepositID: GLASPFAND_ID, Category: "GLÄSER", Quantity: 0 },
   /* Pfandprodukte */
-  { ProductID: 98, Title: "Wasserpfand", Price: 1, CouponID: 98, DepositID: 0, Category: "PFAND", Quantity: 0 },
-  { ProductID: 99, Title: "Glaspfand",   Price: 4, CouponID: 99, DepositID: 0, Category: "PFAND", Quantity: 0 }
+  { ProductID: 98, Title: "Wasserpfand", Price: 1, DepositID: 0, Category: "PFAND", Quantity: 0 },
+  { ProductID: 99, Title: "Glaspfand",   Price: 4, DepositID: 0, Category: "PFAND", Quantity: 0 }
 ];
 
 var LEFT_CATEGORIES  = ["WEISSWEIN", "ROTWEIN"];
@@ -328,28 +253,16 @@ function getProductById(id) {
   for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].ProductID === id) { return PRODUCTS[i]; } }
   return null;
 }
-function getCouponById(id) {
-  for (var i = 0; i < COUPONS.length; i++) { if (COUPONS[i].CouponID === id) { return COUPONS[i]; } }
-  return null;
-}
-function getCouponQuantity(couponId) {
-  var sum = 0;
-  for (var i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].CouponID === couponId) { sum += PRODUCTS[i].Quantity; } }
-  return sum;
-}
 function isDepositProduct(p) { return p.Category === "PFAND"; }
-function isDepositCoupon(c)  { return !!c.Label; }
 function max0(n) { return n < 0 ? 0 : n; }
 
 /* =====================  AKTIONEN  ===================== */
-/* Normales Produkt "+" : Produkt +1 und (falls hinterlegt) das passende Pfand +1 */
 function plusProduct(id) {
   var p = getProductById(id); if (!p) { return; }
   p.Quantity++;
   if (p.DepositID) { var d = getProductById(p.DepositID); if (d) { d.Quantity++; } }
   render();
 }
-/* Normales Produkt "-" : nur wenn Menge >= 1; Pfand sinkt mit (nie unter 0) */
 function minusProduct(id) {
   var p = getProductById(id); if (!p) { return; }
   if (p.Quantity >= 1) {
@@ -358,7 +271,6 @@ function minusProduct(id) {
   }
   render();
 }
-/* Manuelle Pfand-Korrektur (nach "Überschreiben") */
 function plusDeposit(id)  { var d = getProductById(id); if (d) { d.Quantity++; } render(); }
 function minusDeposit(id) { var d = getProductById(id); if (d) { d.Quantity = max0(d.Quantity - 1); } render(); }
 
@@ -373,19 +285,12 @@ function neu() {
   render();
 }
 
-/* =====================  RENDERING (Produktliste)  ===================== */
+/* =====================  RENDERING  ===================== */
 function el(tag, cls) { var e = document.createElement(tag); if (cls) { e.className = cls; } return e; }
 
 function appendTitlePrice(row, p) {
   var t = el("div", "cell c-title"); t.appendChild(document.createTextNode(p.Title)); row.appendChild(t);
   var pr = el("div", "cell c-price"); pr.appendChild(document.createTextNode(formatEuro(p.Price) + "€")); row.appendChild(pr);
-}
-function appendCoupon(row, couponId) {
-  var c = getCouponById(couponId);
-  var wrap = el("div", "cell c-coupon");
-  var box = el("div", "coupon");
-  if (c) { box.style.background = c.Color; box.appendChild(document.createTextNode(c.Title)); }
-  wrap.appendChild(box); row.appendChild(wrap);
 }
 function makeBtnCell(label, handler, hidden, align) {
   var cell = el("div", "cell c-btn" + (align ? " " + align : ""));
@@ -399,21 +304,15 @@ function buildProductRow(p) {
   row.appendChild(makeBtnCell("&#8722;", (function(id){return function(){minusProduct(id);};})(p.ProductID), false, "left"));
   var q = el("div", "cell c-qty"); q.appendChild(document.createTextNode(String(p.Quantity))); row.appendChild(q);
   row.appendChild(makeBtnCell("+", (function(id){return function(){plusProduct(id);};})(p.ProductID), false, "right"));
-  appendCoupon(row, p.CouponID);
   return row;
 }
-/* Pfand-Zeile: gruener/blauer Kreis in der Bon-Spalte, +/- erst nach "Überschreiben" */
+/* Pfand-Zeile: +/- erst nach "Überschreiben" sichtbar */
 function buildPfandRow(p) {
   var row = el("div", "row");
   appendTitlePrice(row, p);
   row.appendChild(makeBtnCell("&#8722;", (function(id){return function(){minusDeposit(id);};})(p.ProductID), !depositVisibility, "left"));
   var q = el("div", "cell c-qty"); q.appendChild(document.createTextNode(String(p.Quantity))); row.appendChild(q);
   row.appendChild(makeBtnCell("+", (function(id){return function(){plusDeposit(id);};})(p.ProductID), !depositVisibility, "right"));
-  var wrap = el("div", "cell c-coupon");
-  var circle = el("span", "placeholder-circle");
-  var c = getCouponById(p.CouponID);
-  if (c && c.Color) { circle.style.background = c.Color; }
-  wrap.appendChild(circle); row.appendChild(wrap);
   return row;
 }
 function buildCategory(catName) {
@@ -453,49 +352,7 @@ function render() {
   renderColumn("leftColumn", LEFT_CATEGORIES);
   renderColumn("rightColumn", RIGHT_CATEGORIES);
   renderFooter();
-  if (isOpen("overlayBons"))   { renderBons(); }
   if (isOpen("overlayChange")) { updateChange(); }
-}
-
-/* =====================  BON-OVERLAY  ===================== */
-function renderBons() {
-  var body = document.getElementById("bonsBody");
-  body.innerHTML = "";
-  var any = false;
-  for (var i = 0; i < COUPONS.length; i++) {
-    var c = COUPONS[i];
-    var qty = getCouponQuantity(c.CouponID);
-    if (qty <= 0) { continue; }
-    any = true;
-
-    var line = el("div", "bon-line");
-    var chipCell = el("div", "bon-chip-cell");
-
-    if (isDepositCoupon(c)) {
-      /* Pfand: farbiger Kreis mit kurzer Beschriftung */
-      var circle = el("span", "pfand-circle");
-      circle.style.background = c.Color;
-      circle.appendChild(document.createTextNode(c.Label));
-      chipCell.appendChild(circle);
-    } else {
-      var chip = el("div", "bon-chip");
-      chip.style.background = c.Color;
-      chip.appendChild(document.createTextNode(c.Title));
-      chipCell.appendChild(chip);
-    }
-
-    var cnt = el("div", "bon-count");
-    cnt.appendChild(document.createTextNode(String(qty)));
-
-    line.appendChild(chipCell);
-    line.appendChild(cnt);
-    body.appendChild(line);
-  }
-  if (!any) {
-    var empty = el("div", "bon-empty");
-    empty.appendChild(document.createTextNode("Keine Bons – noch nichts gebucht."));
-    body.appendChild(empty);
-  }
 }
 
 /* =====================  WECHSELGELD-OVERLAY  ===================== */
@@ -553,12 +410,10 @@ function closeOverlay(id) { document.getElementById(id).style.display = "none"; 
 
 /* =====================  INIT  ===================== */
 document.getElementById("btnNeu").onclick = function(){ neu(); };
-document.getElementById("btnBons").onclick = function(){ openOverlay("overlayBons", "panelBons", renderBons); };
 document.getElementById("btnChange").onclick = function(){ openOverlay("overlayChange", "panelChange", updateChange); };
 document.getElementById("chgReceived").onkeyup = function(){ updateChange(); };
 document.getElementById("chgReceived").oninput = function(){ updateChange(); };
 
-document.getElementById("overlayBons").onclick   = function(e){ if (e.target === this) { closeOverlay("overlayBons"); } };
 document.getElementById("overlayChange").onclick = function(e){ if (e.target === this) { closeOverlay("overlayChange"); } };
 
 render();

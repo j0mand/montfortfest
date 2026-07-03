@@ -65,6 +65,7 @@ html, body {
 
 .c-title { width: auto; font-size: 16px; line-height: 1.15;
   word-wrap: break-word; overflow-wrap: break-word; padding-left: 6px; }
+.c-title .sub { display: block; padding-left: 14px; margin-top: 2px; color: #555; }
 .c-price { width: 46px; font-size: 14px; color: #888; text-align: right; padding-right: 10px; }
 .c-btn   { width: 56px; text-align: center; }
 .c-btn.right { text-align: right; }
@@ -289,7 +290,18 @@ function neu() {
 function el(tag, cls) { var e = document.createElement(tag); if (cls) { e.className = cls; } return e; }
 
 function appendTitlePrice(row, p) {
-  var t = el("div", "cell c-title"); t.appendChild(document.createTextNode(p.Title)); row.appendChild(t);
+  var t = el("div", "cell c-title");
+  var dash = p.Title.indexOf(" – ");
+  if (dash >= 0) {
+    /* Zeilenumbruch vor dem Bindestrich: oben der Wein, darunter eingerueckt das Gebinde */
+    t.appendChild(document.createTextNode(p.Title.substring(0, dash)));
+    var sub = el("span", "sub");
+    sub.appendChild(document.createTextNode(p.Title.substring(dash + 1))); /* "– Flasche" */
+    t.appendChild(sub);
+  } else {
+    t.appendChild(document.createTextNode(p.Title));
+  }
+  row.appendChild(t);
   var pr = el("div", "cell c-price"); pr.appendChild(document.createTextNode(formatEuro(p.Price) + "€")); row.appendChild(pr);
 }
 function makeBtnCell(label, handler, hidden, align) {
